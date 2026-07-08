@@ -3,12 +3,561 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Route - Live Sound Production OS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  
+  <style>
+    /* --- Premium Hardware Console UI - High Contrast Overrides --- */
+    :root {
+      --rack-dark: #090a0f;
+      --faceplate-metal: #131622;
+      --led-green: #00ff88;
+      --led-amber: #ff9500;
+      --led-clip: #ff3b30;
+      --console-font: 'JetBrains Mono', monospace;
+      
+      /* Readability Tokens */
+      --text-bright: #ffffff;
+      --text-readable: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-inactive: #64748b;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--rack-dark);
+    }
+
+    body.auth-body {
+      background-color: var(--rack-dark) !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* --- MOBILE-FIRST STRUCTURAL RESPONSIVENESS --- */
+    /* Mobile Layout Container (Full bleed, screen scroll) */
+    .auth-shell {
+      background: var(--faceplate-metal) !important;
+      border: none !important;
+      border-radius: 0px !important;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem;
+      box-sizing: border-box;
+      gap: 1.5rem;
+    }
+
+    /* Desktop Framework Override */
+    @media (min-width: 992px) {
+      .auth-shell {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        max-width: 1140px;
+        min-height: auto;
+        margin: 2rem;
+        border: 2px solid #282f44 !important;
+        border-radius: 14px !important;
+        padding: 0 !important;
+        overflow: hidden;
+        gap: 0;
+        box-shadow: 
+          0 40px 90px rgba(0,0,0,0.85),
+          inset 0 1px 0 rgba(255,255,255,0.1) !important;
+      }
+    }
+
+    /* Mobile UX Ordering Trick */
+    @media (max-width: 991px) {
+      .hero-panel {
+        display: contents; /* Unwraps children to allow total flexibility in flex order */
+      }
+      .hero-kicker { order: 1; }
+      .master-vu-bridge { order: 2; margin: 0.5rem 0 1rem 0 !important; }
+      .auth-form-wrap { order: 3; }
+      .hero-copy { order: 4; margin-top: 1rem; }
+      .hero-highlights { order: 5; }
+      .trust-row { order: 6; }
+    }
+
+    /* Left Console: Monitoring Bridge */
+    .hero-panel {
+      background: #0c0e16 !important;
+      padding: 1.5rem;
+    }
+
+    @media (min-width: 992px) {
+      .hero-panel {
+        border-right: 2px solid #23293a;
+        padding: 2.5rem;
+      }
+    }
+
+    .hero-kicker {
+      font-family: var(--console-font) !important;
+      font-size: 0.75rem !important;
+      color: var(--led-amber) !important;
+      text-transform: uppercase;
+      letter-spacing: 3px !important;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .hero-kicker::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--led-amber);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--led-amber);
+    }
+
+    .hero-copy h1 {
+      color: var(--text-bright) !important;
+      font-size: 1.75rem;
+      line-height: 1.3;
+      margin-top: 1rem;
+    }
+    @media (min-width: 992px) {
+      .hero-copy h1 { font-size: 2.25rem; }
+    }
+
+    .hero-copy p {
+      color: var(--text-readable) !important;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-top: 0.75rem;
+    }
+
+    /* Clean Hardware Layout Highlights */
+    .hero-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .highlight-card {
+      background: #0d0f18 !important; 
+      border: 1px solid #23293a !important;
+      border-left: 3px solid #3b4561 !important;
+      padding: 1.2rem;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .highlight-card:hover {
+      border-left-color: var(--led-amber) !important;
+      background: #141824 !important;
+    }
+
+    .highlight-card h2 {
+      color: var(--text-bright) !important;
+      font-size: 1.1rem;
+      margin: 0.25rem 0;
+    }
+
+    .highlight-card p {
+      color: var(--text-muted) !important;
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+
+    .highlight-label {
+      font-family: var(--console-font) !important;
+      font-size: 0.7rem !important;
+      letter-spacing: 1.5px;
+      color: var(--led-amber) !important; 
+      font-weight: 700;
+    }
+
+    /* Embedded Master Output VU Deck */
+    .master-vu-bridge {
+      display: flex;
+      gap: 12px;
+      background: #05060a;
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.05);
+      margin: 1.5rem 0;
+    }
+
+    .vu-strip-container {
+      flex: 1;
+      min-width: 0; /* Prevents overflow issues inside small flex cards */
+    }
+
+    .vu-led-track {
+      height: 28px;
+      background: #020305;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 0 4px;
+    }
+
+    .vu-led-segment {
+      flex: 1;
+      height: 14px;
+      background: #1c2130;
+      border-radius: 1px;
+      transition: background 0.08s ease;
+    }
+
+    .vu-led-segment.sig-green { background: var(--led-green); box-shadow: 0 0 6px rgba(0,255,136,0.5); }
+    .vu-led-segment.sig-amber { background: var(--led-amber); box-shadow: 0 0 6px rgba(255,149,0,0.5); }
+    .vu-led-segment.sig-clip { background: var(--led-clip); box-shadow: 0 0 6px rgba(255,59,48,0.8); }
+
+    .vu-strip-label {
+      font-family: var(--console-font);
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 6px;
+      display: block;
+      letter-spacing: 1px;
+    }
+
+    .trust-row {
+      border-top: 1px dashed #23293a !important;
+      padding-top: 1.5rem !important;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .trust-stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .trust-stat strong {
+      color: var(--text-bright) !important;
+      font-size: 1.25rem;
+    }
+
+    .trust-stat span {
+      font-family: var(--console-font) !important;
+      font-size: 0.65rem !important;
+      color: var(--text-readable) !important; 
+    }
+
+    .trust-sep {
+      width: 1px;
+      height: 24px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* Right Console: Authorization Strip Layout */
+    .auth-form-wrap {
+      padding: 0;
+    }
+    @media (min-width: 992px) {
+      .auth-form-wrap {
+        padding: 2.5rem;
+        background: rgba(14, 17, 26, 0.4);
+      }
+    }
+
+    .auth-card.glass {
+      background: rgba(14, 17, 26, 0.85) !important;
+      backdrop-filter: blur(20px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.05) !important;
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    @media (min-width: 992px) {
+      .auth-card.glass { padding: 2rem; }
+    }
+
+    .form-top h2 {
+      color: var(--text-bright) !important;
+      margin-top: 0.25rem;
+    }
+
+    .form-top p {
+      color: var(--text-muted) !important;
+      font-size: 0.9rem;
+    }
+
+    .form-eyebrow {
+      font-family: var(--console-font) !important;
+      font-size: 0.75rem !important;
+      color: var(--led-green);
+      letter-spacing: 2px !important;
+      font-weight: 700;
+    }
+
+    .field {
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field label {
+      font-family: var(--console-font) !important;
+      font-size: 0.72rem !important;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted) !important;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .input-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .field input {
+      background: #05060a !important;
+      border: 1px solid #2c354d !important;
+      color: var(--text-bright) !important;
+      font-family: var(--console-font) !important;
+      /* Crucial Mobile Form Zoom Fix: minimum 16px font removes default iOS zoom on select */
+      font-size: 16px !important; 
+      padding: 0.85rem 1rem !important;
+      border-radius: 6px;
+      width: 100%;
+      box-sizing: border-box;
+      transition: all 0.3s ease !important;
+    }
+
+    .field input:focus {
+      border-color: var(--led-green) !important;
+      box-shadow: 0 0 14px rgba(0, 255, 136, 0.2) !important;
+      outline: none;
+    }
+
+    .field input::placeholder {
+      color: #738097 !important;
+    }
+
+    .eye-toggle {
+      position: absolute;      .trust-stat {
+          padding: 16px;
+          background-color: #f5f5f5;
+          border-radius: 8px;
+      }      .trust-stat {
+          padding: 16px;
+          background-color: #f5f5f5;
+          border-radius: 8px;
+      }
+      right: 4px;
+      height: calc(100% - 8px);
+      width: 44px; /* Expanded tap footprint */
+      background: transparent;
+      border: none;
+      display: flex;      .trust-row {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 12px;
+      }
+      
+      .trust-stat {
+          padding: 16px;
+      }
+      
+      .trust-stat strong {
+          display: block;
+          font-size: 1.35rem;
+      }
+      
+      .trust-stat span {
+          color: var(--text-muted);
+          font-size: 0.84rem;
+      }
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted) !important;
+      cursor: pointer;
+    }
+
+    .eye-toggle:hover {
+      color: var(--led-green) !important;
+    }
+
+    /* INTERACTIVE CONSOLE HARDWARE FADER PACK */
+    .hardware-fader-strip {
+      background: #05060a;
+      border: 1px solid #2c354d;
+      border-radius: 8px;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      height: 90px;
+      margin-top: 0.4rem;
+      box-sizing: border-box;
+    }
+
+    .fader-track-rail {
+      position: relative;
+      flex: 1;
+      height: 8px; /* Slightly thicker for physical mobile mapping drag */
+      background: #1f2538;
+      border-radius: 4px;
+    }
+
+    .fader-scale-ticks {
+      position: absolute;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      top: -14px;
+      padding: 0 2px;
+      box-sizing: border-box;
+    }
+
+    .scale-tick { width: 2px; height: 5px; background: #4a5678; }
+
+    .hardware-slider-knob {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      background: transparent;
+      position: absolute;
+      top: -10px; /* Aligns wider handle perfectly to track layout */
+      left: 0; 
+      height: 28px;
+      cursor: pointer;
+      z-index: 5;
+      margin: 0;
+    }
+
+    /* Touch Friendly Fader Handles */
+    .hardware-slider-knob::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 32px;
+      width: 24px; /* Widened for finger control accuracy */
+      border-radius: 4px;
+      background: linear-gradient(to right, #64748b, #334155, #64748b);
+      border: 1px solid #000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.3);
+    }
+
+    .hardware-slider-knob::-moz-range-thumb {
+      height: 32px;
+      width: 24px;
+      border-radius: 4px;
+      background: linear-gradient(to right, #64748b, #334155, #64748b);
+      border: 1px solid #000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.3);
+    }
+
+    .fader-legend-options {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      width: 85px;
+    }
+
+    .legend-opt {
+      font-family: var(--console-font);
+      font-size: 0.75rem;
+      color: var(--text-inactive);
+      text-transform: uppercase;
+      font-weight: 700;
+      transition: color 0.2s ease;
+    }
+
+    .legend-opt.active {
+      color: var(--led-green);
+      text-shadow: 0 0 8px rgba(0, 255, 136, 0.5);
+    }
+
+    .forgot-row {
+      margin: 0.5rem 0 1.25rem 0;
+    }
+
+    .forgot-link {
+      font-family: var(--console-font);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-decoration: none;
+    }
+
+    /* Console Engagement Submit Trigger */
+    .submit-btn {
+      background: var(--led-green) !important;
+      color: #000 !important;
+      font-family: var(--console-font) !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 2px !important;
+      border: none !important;
+      padding: 1rem !important;
+      border-radius: 6px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.3s ease !important;
+    }
+
+    .submit-btn:hover {
+      background: #ffffff !important;
+      box-shadow: 0 0 24px rgba(255,255,255,0.3) !important;
+    }
+
+    .btn-spinner {
+      border: 2px solid #000 !important;
+      border-top-color: transparent !important;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .mode-switch {
+      color: var(--text-muted) !important;
+      font-size: 0.85rem;
+      text-align: center;
+      margin-top: 1.25rem;
+    }
+
+    .inline-link {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: var(--console-font) !important;
+      color: var(--led-amber) !important;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .auth-note {
+      font-family: var(--console-font) !important;
+      font-size: 0.7rem !important;
+      color: var(--text-muted) !important;
+      border-top: 1px dashed rgba(255,255,255,0.08);
+      padding-top: 1rem;
+      margin-top: 1.25rem;
+      line-height: 1.4;
+    }
+  </style>
 </head>
 
 <body class="auth-body">
@@ -16,11 +565,22 @@
   <div class="bg-noise" aria-hidden="true"></div>
   <div class="glow g1" aria-hidden="true"></div>
   <div class="glow g2" aria-hidden="true"></div>
-  <div class="glow g2" aria-hidden="true"></div>
 
   <main class="auth-shell">
     <section class="hero-panel">
       <div class="hero-kicker">Live Event Sound OS</div>
+      
+      <div class="master-vu-bridge">
+        <div class="vu-strip-container">
+          <div class="vu-led-track" id="vu-bus-l"></div>
+          <span class="vu-strip-label">Bus Output L</span>
+        </div>
+        <div class="vu-strip-container">
+          <div class="vu-led-track" id="vu-bus-r"></div>
+          <span class="vu-strip-label">Bus Output R</span>
+        </div>
+      </div>
+
       <div class="hero-copy">
         <h1>Route is the operating system for live sound production.</h1>
         <p>Connect verified engineers, manage technical workflows, coordinate crew communication, and secure payments from a single premium platform tuned for real-world event pressure.</p>
@@ -86,9 +646,25 @@
           </div>
 
           <div class="field hidden" id="role-group">
-            <label for="role">Account Type</label>
-            <select id="role">
-              <option value="client">Client</option>
+            <label>Account Type Assignment</label>
+            <div class="hardware-fader-strip">
+              <div class="fader-track-rail">
+                <div class="fader-scale-ticks">
+                  <span class="scale-tick"></span>
+                  <span class="scale-tick"></span>
+                  <span class="scale-tick"></span>
+                </div>
+                <input type="range" min="0" max="2" value="0" class="hardware-slider-knob" id="console-hardware-fader">
+              </div>
+              <div class="fader-legend-options">
+                <span class="legend-opt active" id="fader-lbl-client">Client</span>
+                <span class="legend-opt" id="fader-lbl-engineer">Engineer</span>
+                <span class="legend-opt" id="fader-lbl-company">Company</span>
+              </div>
+            </div>
+
+            <select id="role" style="display: none !important;">
+              <option value="client" selected>Client</option>
               <option value="engineer">Engineer</option>
               <option value="company">Company</option>
             </select>
@@ -116,6 +692,56 @@
     </aside>
   </main>
 
+  <script>
+    // 1. Programmatic rendering and animation of the dual horizontal Master Bus VU tracks
+    const segmentCount = 18;
+    const busTracks = [document.getElementById('vu-bus-l'), document.getElementById('vu-bus-r')];
+
+    busTracks.forEach(track => {
+      for (let i = 0; i < segmentCount; i++) {
+        const led = document.createElement('div');
+        led.classList.add('vu-led-segment');
+        track.appendChild(led);
+      }
+    });
+
+    setInterval(() => {
+      busTracks.forEach(track => {
+        const leds = track.getElementsByClassName('vu-led-segment');
+        const liveLevel = Math.floor(Math.random() * (segmentCount + 1));
+        
+        for (let i = 0; i < segmentCount; i++) {
+          leds[i].className = 'vu-led-segment'; 
+          if (i < liveLevel) {
+            if (i < 12) leds[i].classList.add('sig-green');
+            else if (i < 16) leds[i].classList.add('sig-amber');
+            else leds[i].classList.add('sig-clip');
+          }
+        }
+      });
+    }, 90);
+
+    // 2. Hardware Console Mixer Fader link mapping
+    const customFader = document.getElementById('console-hardware-fader');
+    const systemSelect = document.getElementById('role');
+    const textLabels = [
+      document.getElementById('fader-lbl-client'),
+      document.getElementById('fader-lbl-engineer'),
+      document.getElementById('fader-lbl-company')
+    ];
+    const indexValues = ['client', 'engineer', 'company'];
+
+    customFader.addEventListener('input', (e) => {
+      const activeIdx = parseInt(e.target.value);
+      
+      textLabels.forEach((label, i) => {
+        label.classList.toggle('active', i === activeIdx);
+      });
+
+      systemSelect.value = indexValues[activeIdx];
+      systemSelect.dispatchEvent(new Event('change'));
+    });
+  </script>
   <script src="app.js"></script>
 </body>
 </html>
