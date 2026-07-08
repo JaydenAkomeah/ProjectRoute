@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException, Header
+from fastapi.staticfiles import StaticFiles
 from dotenv import load_dotenv
 from pydantic import BaseModel
 from typing import Any, Dict, List, Optional
@@ -344,3 +345,6 @@ def update_user_role(user_id: str, role_update: RoleUpdateRequest, authorization
         "user_id": user_id,
         "role": role["name"]
     }
+
+# Serve frontend static files
+app.mount("/", StaticFiles(directory="frontend", html=True), name="frontend")
