@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Route - Live Sound Production OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="auth-body">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-noise" aria-hidden="true"></div>
+  <div class="glow g1" aria-hidden="true"></div>
+  <div class="glow g2" aria-hidden="true"></div>
+  <div class="glow g2" aria-hidden="true"></div>
+
+  <main class="auth-shell">
+    <section class="hero-panel">
+      <div class="hero-kicker">Live Event Sound OS</div>
+      <div class="hero-copy">
+        <h1>Route is the operating system for live sound production.</h1>
+        <p>Connect verified engineers, manage technical workflows, coordinate crew communication, and secure payments from a single premium platform tuned for real-world event pressure.</p>
+      </div>
+
+      <div class="hero-highlights">
+        <article class="highlight-card">
+          <span class="highlight-label">AI Match</span>
+          <h2>Event-specific engineer discovery</h2>
+          <p>Get recommended professionals for concerts, houses of worship, festivals, corporate stages and more.</p>
+        </article>
+        <article class="highlight-card">
+          <span class="highlight-label">Mission Control</span>
+          <h2>Live collaboration workspace</h2>
+          <p>Chat, share stage plots, update run sheets and track crew tasks in real time.</p>
+        </article>
+        <article class="highlight-card">
+          <span class="highlight-label">Trusted Payments</span>
+          <h2>Secure contracts + escrow</h2>
+          <p>Milestone billing, mobile money, bank transfers and refund protection for every production.</p>
+        </article>
+      </div>
+
+      <div class="trust-row">
+        <div class="trust-stat"><strong>4.9/5</strong><span>Venue-ready engineers</span></div>
+        <div class="trust-sep"></div>
+        <div class="trust-stat"><strong>8.1K</strong><span>Rated productions</span></div>
+        <div class="trust-sep"></div>
+        <div class="trust-stat"><strong>96%</strong><span>On-time reliability</span></div>
+      </div>
+    </section>
+
+    <aside class="auth-form-wrap">
+      <div class="auth-card glass">
+        <div class="form-top">
+          <div class="form-eyebrow">Route Access</div>
+          <h2 id="auth-title">Sign in</h2>
+          <p id="auth-subtitle">Enter your account credentials to open your live production hub.</p>
+        </div>
+
+        <form id="auth-form" novalidate autocomplete="on">
+          <div class="signup-only hidden field-row" id="name-row">
+            <div class="field">
+              <label for="full_name">Full Name</label>
+              <input type="text" id="full_name" placeholder="Alex Morgan" autocomplete="name" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required placeholder="you@route.live" autocomplete="email" />
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-row">
+              <input type="password" id="password" required placeholder="Password" autocomplete="current-password" />
+              <button type="button" class="eye-toggle" id="toggle-pass" aria-label="Toggle password" tabindex="-1">
+                <svg id="eye-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg id="eye-closed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field hidden" id="role-group">
+            <label for="role">Account Type</label>
+            <select id="role">
+              <option value="client">Client</option>
+              <option value="engineer">Engineer</option>
+              <option value="company">Company</option>
+            </select>
+          </div>
+
+          <div class="forgot-row login-only" id="forgot-row">
+            <a href="#" class="forgot-link" tabindex="-1">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="submit-btn" id="auth-submit-btn">
+            <span id="btn-text">Sign In</span>
+            <div class="btn-spinner hidden" id="btn-spinner"></div>
+            <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </form>
+
+        <p id="error-message" class="form-msg"></p>
+
+        <p class="mode-switch" id="toggle-auth-mode">
+          Don't have an account? <button type="button" class="inline-link">Create one free</button>
+        </p>
+
+        <p class="auth-note">Built for FOH, monitor, rental and live event teams handling real production workflows.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Route OS - Professional Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="dash-shell">
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="logo">ROUTE</div>
+                <div class="user-profile-sm">
+                    <div class="avatar-circle">AR</div>
+                    <div class="user-info">
+                        <strong>User</strong>
+                        <span>Production Lead</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="side-nav">
+                <a href="#" class="nav-item active" data-section="overview">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-item" data-section="talent">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Find Talent
+                </a>
+                <a href="#" class="nav-item" data-section="workspaces">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    Workspaces
+                </a>
+                <a href="#" class="nav-item" data-section="marketplace">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    Marketplace
+                </a>
+                <a href="#" class="nav-item" data-section="payments">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15h0M2 9.5h20"/></svg>
+                    Payments
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">Trust Center</a>
+                <a href="#" class="nav-item" data-section="settings">Settings</a>
+                <button onclick="logout()" class="nav-item sign-out">Sign Out</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Open navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div class="search-wrap">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" placeholder="Search events, crew, or equipment...">
+                </div>
+                <div class="top-actions">
+                    <button class="btn-secondary">Import Brief</button>
+                    <button class="btn-create">Create Event</button>
+                </div>
+            </header>
+
+            <div class="content-body" id="dynamic-content">
+                <section id="overview-section">
+                    <header class="page-header">
+                        <div>
+                            <span class="section-kicker">Operations overview</span>
+                            <h1>Welcome back.</h1>
+                            <p>Track bookings, crew readiness, payments, and production risks from one workspace.</p>
+                        </div>
+                        <button class="btn-create">New Production</button>
+                    </header>
+
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-icon">AC</div>
+                            <span class="kpi-label">Active Crew</span>
+                            <div class="kpi-value">42</div>
+                            <span class="kpi-trend positive">+5 from last week</span>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon">PH</div>
+                            <span class="kpi-label">Production Health</span>
+                            <div class="kpi-value">94%</div>
+                            <span class="kpi-trend">System optimal</span>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon">UE</div>
+                            <span class="kpi-label">Upcoming Events</span>
+                            <div class="kpi-value">8</div>
+                            <span class="kpi-trend">4 confirmed, 2 pending</span>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon">PR</div>
+                            <span class="kpi-label">Payouts Ready</span>
+                            <div class="kpi-value">$12.8K</div>
+                            <span class="kpi-trend positive">Escrow protected</span>
+                        </div>
+                    </div>
+
+                    <div class="overview-layout">
+                        <section class="panel span-2">
+                            <div class="panel-header">
+                                <div>
+                                    <h2>Live Productions</h2>
+                                    <p>Most urgent work across confirmed events.</p>
+                                </div>
+                                <button class="btn-text">View all</button>
+                            </div>
+                            <div class="production-list">
+                                <article class="production-row">
+                                    <div>
+                                        <h3>Accra Arena Festival</h3>
+                                        <p>Load-in starts 08:00, 18 crew assigned</p>
+                                    </div>
+                                    <span class="status-pill green">Ready</span>
+                                </article>
+                                <article class="production-row">
+                                    <div>
+                                        <h3>Corporate Summit AV</h3>
+                                        <p>Pending wireless frequency approval</p>
+                                    </div>
+                                    <span class="status-pill amber">Review</span>
+                                </article>
+                                <article class="production-row">
+                                    <div>
+                                        <h3>Worship Night Broadcast</h3>
+                                        <p>Monitor engineer confirmed, console file due</p>
+                                    </div>
+                                    <span class="status-pill blue">Booked</span>
+                                </article>
+                            </div>
+                        </section>
+
+                        <section class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h2>Readiness</h2>
+                                    <p>Briefs, crew, gear, and payment flow.</p>
+                                </div>
+                            </div>
+                            <div class="readiness-bars">
+                                <div class="bar-row"><span>Briefs</span><div class="bar-track"><i style="width: 88%"></i></div><strong>88%</strong></div>
+                                <div class="bar-row"><span>Crew</span><div class="bar-track"><i style="width: 94%"></i></div><strong>94%</strong></div>
+                                <div class="bar-row"><span>Gear</span><div class="bar-track"><i style="width: 76%"></i></div><strong>76%</strong></div>
+                                <div class="bar-row"><span>Escrow</span><div class="bar-track"><i style="width: 91%"></i></div><strong>91%</strong></div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Recommended next actions</h2>
+                            <p>Keep production moving without digging through tabs.</p>
+                        </div>
+                    </div>
+
+                    <div class="engineer-grid">
+                        <div class="eng-card">
+                            <div class="eng-card-header">
+                                <div class="eng-avatar-lg">FD</div>
+                                <div class="eng-name-meta">
+                                    <h4>Festival Dispatch</h4>
+                                    <span class="match-indicator">Live event operations</span>
+                                </div>
+                            </div>
+                            <div class="eng-card-body">
+                                <p class="role-loc">Stadium production - 7 days</p>
+                                <div class="tech-tags">
+                                    <span class="tag">Crew planning</span>
+                                    <span class="tag">Schedule sync</span>
+                                    <span class="tag">Venue logistics</span>
+                                </div>
+                            </div>
+                            <div class="eng-card-footer">
+                                <div class="rate-info">
+                                    <span>Stage status</span>
+                                    <strong>Green</strong>
+                                </div>
+                                <button class="btn-view-profile">Open Run Sheet</button>
+                            </div>
+                        </div>
+
+                        <div class="eng-card">
+                            <div class="eng-card-header">
+                                <div class="eng-avatar-lg">ST</div>
+                                <div class="eng-name-meta">
+                                    <h4>Studio Tour</h4>
+                                    <span class="match-indicator">Service delivery</span>
+                                </div>
+                            </div>
+                            <div class="eng-card-body">
+                                <p class="role-loc">Control room setup - 3 days</p>
+                                <div class="tech-tags">
+                                    <span class="tag">Venue prep</span>
+                                    <span class="tag">Client check-in</span>
+                                </div>
+                            </div>
+                            <div class="eng-card-footer">
+                                <div class="rate-info">
+                                    <span>Milestone</span>
+                                    <strong>Final review</strong>
+                                </div>
+                                <button class="btn-view-profile">View details</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <div id="mobile-backdrop" class="mobile-backdrop hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
